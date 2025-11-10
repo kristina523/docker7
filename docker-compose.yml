@@ -1,0 +1,37 @@
+services:
+  # Приложение с Bind Mount
+  app-bind-mount:
+    build: .
+    container_name: images-viewer-bind-mount
+    ports:
+      - "5000:5000"
+    volumes:
+      # Bind Mount - монтирует локальную директорию напрямую
+      - ./bind-mount-images:/app/images
+    environment:
+      - MOUNT_TYPE=bind-mount
+    networks:
+      - images-network
+
+  # Приложение с Volume
+  app-volume:
+    build: .
+    container_name: images-viewer-volume
+    ports:
+      - "5001:5000"
+    volumes:
+      # Named Volume - Docker управляет хранилищем
+      - images-volume:/app/images
+    environment:
+      - MOUNT_TYPE=volume
+    networks:
+      - images-network
+
+volumes:
+  # Именованный volume для хранения изображений
+  images-volume:
+
+networks:
+  images-network:
+    driver: bridge
+

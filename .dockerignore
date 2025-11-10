@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv
+bind-mount-images/
+volume-images/
+*.md
+.git
+.gitignore
+
